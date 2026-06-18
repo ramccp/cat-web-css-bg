@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #F8F9FB;
+    --bg-secondary: #FFFFFF;
+    --bg-elevated: #F0F1F4;
+    --bg-code: #F1F2F5;
+    --text-primary: #1A1D23;
+    --text-secondary: #4B5563;
+    --text-muted: #9CA3AF;
+    --accent-primary: #6366F1;
+    --accent-secondary: #8B5CF6;
+    --accent-tertiary: #0891B2;
+    --accent-glow: rgba(99, 102, 241, 0.15);
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --border-medium: rgba(0, 0, 0, 0.1);
+    --success: #16A34A;
+    --warning: #D97706;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-blob-1 {
+    background: radial-gradient(circle, #A5B4FC 0%, transparent 70%);
+    animation: blob-drift-1 20s linear infinite;
+  }
+
+  .gradient-blob-2 {
+    background: radial-gradient(circle, #C4B5FD 0%, transparent 70%);
+    animation: blob-drift-2 25s ease-in-out infinite;
+  }
+
+  .gradient-blob-3 {
+    background: radial-gradient(circle, #99F6E4 0%, transparent 70%);
+    animation: blob-drift-3 22s ease-in-out infinite;
+  }
+
+  .accent-gradient {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  }
+
+  .section-gradient-1 {
+    background: linear-gradient(180deg, #F8F9FB 0%, #EEF0F5 100%);
+  }
+
+  .section-gradient-2 {
+    background: linear-gradient(180deg, #EEF0F5 0%, #F8F9FB 100%);
+  }
+
+  .grid > * {
+    min-width: 0;
+  }
+
+  .brand-watermark {
+    position: fixed;
+    right: clamp(16px, 4vw, 56px);
+    bottom: clamp(18px, 4vw, 48px);
+    z-index: 1;
+    width: clamp(120px, 18vw, 220px);
+    opacity: 0.045;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .brand-watermark img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%);
+  }
+
+  @media (max-width: 640px) {
+    .brand-watermark {
+      width: 108px;
+      opacity: 0.035;
+      right: 14px;
+      bottom: 16px;
+    }
+  }
+}
+
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(80px, 40px); }
+  50% { transform: translate(40px, 80px); }
+  75% { transform: translate(-40px, 40px); }
+}
+
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(0, -60px); }
+}
+
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-50px, 0); }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
